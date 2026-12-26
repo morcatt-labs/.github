@@ -1,0 +1,45 @@
+# Keeps the list of apps on the organization page up to date.
+# When nothing changed, nothing is committed.
+name: Profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/**"
+      - "profile/README.md"
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Write the list of apps
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I .github/profile.py
+
+      - name: Save it if something changed
+        run: |
+          git add profile
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "Morcatt Labs"
+          git config user.email "119733840+morcatt@users.noreply.github.com"
+          git commit -q -m "Update the list of apps"
+          git pull -q --rebase
+          git push -q
