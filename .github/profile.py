@@ -78,7 +78,7 @@ def main():
         if icon[:4] != b"RIFF" or icon[8:12] != b"WEBP":
             sys.exit(f"{name}: the icon is not a WebP picture")
         files[f"{name}.svg"] = card(app, version, icon)
-        links.append(f'<a href="{SITE}/{name}/"><img src="{name}.svg" width="180" alt="{text(app["name"])} {version}"></a>')
+        links.append(f'<a href="{SITE}/{name}/"><img src="{name}.svg" width="150" alt="{text(app["name"])} {version}"></a>')
     with open(PAGE, encoding="utf-8") as f:
         page = f.read()
     new, count = re.subn(r"(?s)(<!-- apps -->\n).*?(\n<!-- /apps -->)", lambda m: m[1] + "\n".join(links) + m[2], page)
