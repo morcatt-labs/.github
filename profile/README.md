@@ -9,6 +9,6 @@
 <a href="https://labs.morcatt.com/cattseo/"><img src="cattseo.svg" width="130" alt="CattSEO 1.0.8"></a>
 <!-- /apps -->
 
-**[labs.morcatt.com](https://labs.morcatt.com)**
+**[labs.morcatt.com](https://labs.morcatt.com)** · **[Telegram](https://t.me/morcattlabs)**
 
 </div>
